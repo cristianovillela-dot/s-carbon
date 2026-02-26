@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="S-Carbon® - Transformando resíduos agrícolas em futuro sustentável através do biochar. Sequestro de carbono, certificação e créditos de carbono para agricultura brasileira.">
+    <meta name="keywords" content="biochar, biocarvão, sequestro de carbono, créditos de carbono, agricultura sustentável, certificação ambiental">
+    <title>S-Carbon® | Solo. Sequestro. Sustentabilidade.</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <style>
+        /* ========================================
+           CSS VARIABLES & RESET
+        ======================================== */
+        :root {
+            /* Cores da Marca */
+            --verde-escuro: #1B4332;
+            --verde-medio: #2D6A4F;
+            --verde-claro: #52B788;
+            --verde-lime: #74C69D;
+            --preto: #0D0D0D;
+            --branco: #F8F9FA;
+            --dourado: #D4A017;
+            --cinza-claro: #E9ECEF;
+            --cinza-medio: #6C757D;
+            
+            /* Tipografia */
+            --font-display: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            
+            /* Espaçamentos */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            
+            /* Transições */
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--preto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* ========================================
+           TYPOGRAPHY
+        ======================================== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+        
+        p {
+            font-size: clamp(1rem, 1.5vw, 1.125rem);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        /* ========================================
+           UTILITY CLASSES
+        ======================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+        
+        .section {
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--verde-claro), var(--dourado));
+            margin: var(--spacing-sm) auto 0;
+            border-radius: 2px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--verde-medio), var(--verde-claro));
+            color: var(--branco);
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 106, 79, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--branco);
+            border: 2px solid var(--branco);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--branco);
+            color: var(--verde-escuro);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, var(--dourado), #B8860B);
+            color: var(--preto);
+            box-shadow: 0 4px 15px rgba(212, 160, 23, 0.3);
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 160, 23, 0.4);
+        }
+        
+        /* ========================================
+           HEADER & NAVIGATION
+        ======================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem var(--spacing-md);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--branco);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: var(--verde-claro);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--branco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--verde-claro);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--branco);
+            transition: var(--transition);
+        }
+        
+        /* ========================================
+           HERO SECTION
+        ======================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--preto) 100%);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(82,183,136,0.1)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 var(--spacing-md);
+        }
+        
+        .hero h1 {
+            color: var(--branco);
+            margin-bottom: var(--spacing-md);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--cinza-claro);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+        
+        .hero-ctas {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-lg);
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-xl);
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--verde-claro);
+            display: block;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .stat-label {
+            color: var(--cinza-claro);
+            font-size: 0.9rem;
+            max-width: 200px;
+        }
+        
+        /* ========================================
+           PROBLEMA SECTION
+        ======================================== */
+        .problema {
+            background: var(--branco);
+        }
+        
+        .problema-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto var(--spacing-lg);
+            color: var(--cinza-medio);
+        }
+        
+        .problema-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .problema-card {
+            background: linear-gradient(135deg, var(--cinza-claro), var(--branco));
+            padding: var(--spacing-md);
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        
+        .problema-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--verde-claro);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .problema-card i {
+            font-size: 3rem;
+            color: var(--verde-medio);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .problema-card h3 {
+            color: var(--verde-escuro);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        /* ========================================
+           BIOCHAR SECTION
+        ======================================== */
+        .biochar {
+            background: linear-gradient(to bottom, var(--branco), var(--cinza-claro));
+        }
+        
+        .biochar-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+        
+        .biochar-visual {
+            background: var(--verde-escuro);
+            padding: var(--spacing-lg);
+            border-radius: 20px;
+            color: var(--branco);
+            box-shadow: 0 10px 40px rgba(27, 67, 50, 0.3);
+        }
+        
+        .biochar-diagram {
+            text-align: center;
+            padding: var(--spacing-md);
+        }
+        
+        .biochar-diagram i {
+            font-size: 4rem;
+            color: var(--dourado);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .biochar-formula {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: var(--spacing-md) 0;
+            color: var(--verde-lime);
+        }
+        
+        .biochar-text h3 {
+            color: var(--verde-escuro);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .biochar-benefits {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            background: var(--branco);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+        
+        .benefit-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-item i {
+            color: var(--verde-medio);
+            font-size: 1.5rem;
+        }
+        
+        .culturas {
+            margin-top: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background: var(--branco);
+            border-radius: 15px;
+            border-left: 4px solid var(--verde-claro);
+        }
+        
+        .culturas h4 {
+            color: var(--verde-escuro);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .culturas-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+        
+        .cultura-tag {
+            background: var(--verde-claro);
+            color: var(--branco);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* ========================================
+           MODELO DE NEGÓCIO
+        ======================================== */
+        .modelo {
+            background: var(--verde-escuro);
+            color: var(--branco);
+        }
+        
+        .modelo .section-title {
+            color: var(--branco);
+        }
+        
+        .modelo-pilares {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+        
+        .pilar {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: var(--spacing-md);
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: var(--spacing-md);
+            align-items: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .pilar:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--verde-claro);
+            transform: translateX(10px);
+        }
+        
+        .pilar-numero {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--dourado);
+            font-family: var(--font-display);
+            text-align: center;
+        }
+        
+        .pilar-content h3 {
+            color: var(--verde-lime);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .pilar-content p {
+            color: var(--cinza-claro);
+            margin: 0;
+        }
+        
+        /* ========================================
+           DIFERENCIAIS
+        ======================================== */
+        .diferenciais {
+            background: var(--cinza-claro);
+        }
+        
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .diferencial-card {
+            background: var(--branco);
+            padding: var(--spacing-md);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border-top: 4px solid var(--verde-claro);
+        }
+        
+        .diferencial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-top-color: var(--dourado);
+        }
+        
+        .diferencial-icon {
+            font-size: 2.5rem;
+            color: var(--verde-medio);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .diferencial-card h3 {
+            color: var(--verde-escuro);
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.3rem;
+        }
+        
+        .diferencial-card p {
+            color: var(--cinza-medio);
+            margin: 0;
+        }
+        
+        /* ========================================
+           CERTIFICAÇÃO
+        ======================================== */
+        .certificacao {
+            background: linear-gradient(135deg, var(--verde-escuro), var(--preto));
+            color: var(--branco);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .certificacao::before {
+            content: '📜';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.05;
+            right: -5rem;
+            top: 50%;
+            transform: translateY(-50%) rotate(-15deg);
+        }
+        
+        .certificacao .section-title {
+            color: var(--branco);
+        }
+        
+        .certificacao-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .certificacao h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: var(--spacing-md);
+            color: var(--dourado);
+        }
+        
+        .certificacao-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            margin-bottom: var(--spacing-lg);
+            color: var(--cinza-claro);
+            line-height: 1.8;
+        }
+        
+        .certificacao-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .badge {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            border: 2px solid var(--verde-claro);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .badge:hover {
+            background: var(--verde-claro);
+            transform: scale(1.05);
+        }
+        
+        .badge i {
+            color: var(--dourado);
+        }
+        
+        /* ========================================
+           MERCADO
+        ======================================== */
+        .mercado {
+            background: var(--branco);
+        }
+        
+        .mercado-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .mercado-stat {
+            background: linear-gradient(135deg, var(--verde-escuro), var(--verde-medio));
+            color: var(--branco);
+            padding: var(--spacing-md);
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(27, 67, 50, 0.3);
+            transition: var(--transition);
+        }
+        
+        .mercado-stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(27, 67, 50, 0.4);
+        }
+        
+        .mercado-stat-number {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--dourado);
+            font-family: var(--font-display);
+            display: block;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .mercado-stat-label {
+            font-size: 1rem;
+            color: var(--cinza-claro);
+        }
+        
+        .mercado-visual {
+            margin-top: var(--spacing-lg);
+            padding: var(--spacing-lg);
+            background: var(--cinza-claro);
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .growth-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            height: 200px;
+            margin-top: var(--spacing-md);
+        }
+        
+        .chart-bar {
+            background: linear-gradient(to top, var(--verde-medio), var(--verde-claro));
+            border-radius: 10px 10px 0 0;
+            width: 80px;
+            position: relative;
+            animation: growUp 1s ease forwards;
+            transform-origin: bottom;
+        }
+        
+        .chart-bar:nth-child(1) { height: 30%; animation-delay: 0.1s; }
+        .chart-bar:nth-child(2) { height: 45%; animation-delay: 0.2s; }
+        .chart-bar:nth-child(3) { height: 70%; animation-delay: 0.3s; }
+        .chart-bar:nth-child(4) { height: 100%; animation-delay: 0.4s; background: linear-gradient(to top, var(--verde-claro), var(--dourado)); }
+        
+        .chart-bar span {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: var(--cinza-medio);
+            white-space: nowrap;
+        }
+        
+        /* ========================================
+           SOLUÇÕES
+        ======================================== */
+        .solucoes {
+            background: linear-gradient(to bottom, var(--cinza-claro), var(--branco));
+        }
+        
+        .solucoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .solucao-card {
+            background: var(--branco);
+            padding: var(--spacing-lg);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 3px solid transparent;
+        }
+        
+        .solucao-card:hover {
+            border-color: var(--verde-claro);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+        
+        .solucao-icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .solucao-card:nth-child(1) .solucao-icon { color: var(--verde-medio); }
+        .solucao-card:nth-child(2) .solucao-icon { color: var(--dourado); }
+        .solucao-card:nth-child(3) .solucao-icon { color: var(--verde-claro); }
+        
+        .solucao-card h3 {
+            color: var(--verde-escuro);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .solucao-card p {
+            color: var(--cinza-medio);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        /* ========================================
+           MISSÃO, VISÃO, VALORES
+        ======================================== */
+        .mvv {
+            background: var(--branco);
+        }
+        
+        .mvv-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+        
+        .mvv-item {
+            padding: var(--spacing-lg);
+            border-left: 4px solid var(--verde-claro);
+            background: var(--cinza-claro);
+            border-radius: 0 15px 15px 0;
+            transition: var(--transition);
+        }
+        
+        .mvv-item:hover {
+            border-left-width: 8px;
+            padding-left: calc(var(--spacing-lg) + 4px);
+        }
+        
+        .mvv-item h3 {
+            color: var(--verde-escuro);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .mvv-item i {
+            color: var(--verde-medio);
+            font-size: 1.5rem;
+        }
+        
+        .mvv-item p {
+            color: var(--cinza-medio);
+            margin: 0;
+        }
+        
+        .valores-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+        
+        .valor-chip {
+            background: var(--verde-medio);
+            color: var(--branco);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .valor-chip:hover {
+            background: var(--verde-escuro);
+            transform: scale(1.05);
+        }
+        
+        /* ========================================
+           CONTATO
+        ======================================== */
+        .contato {
+            background: linear-gradient(135deg, var(--verde-escuro), var(--verde-medio));
+            color: var(--branco);
+        }
+        
+        .contato .section-title {
+            color: var(--branco);
+        }
+        
+        .contato-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            align-items: start;
+        }
+        
+        .contato-info h3 {
+            color: var(--dourado);
+            margin-bottom: var(--spacing-md);
+            font-size: 2rem;
+        }
+        
+        .contato-info p {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-lg);
+            color: var(--cinza-claro);
+        }
+        
+        .contato-details {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        
+        .contato-detail {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+        }
+        
+        .contato-detail i {
+            color: var(--verde-lime);
+            font-size: 1.5rem;
+        }
+        
+        .contato-form {
+            background: var(--branco);
+            padding: var(--spacing-lg);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            color: var(--verde-escuro);
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--cinza-claro);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--verde-claro);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* ========================================
+           FOOTER
+        ======================================== */
+        footer {
+            background: var(--preto);
+            color: var(--branco);
+            padding: var(--spacing-lg) 0 var(--spacing-md);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .footer-section h3 {
+            color: var(--verde-claro);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--branco);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .footer-logo span {
+            color: var(--verde-claro);
+        }
+        
+        .footer-tagline {
+            color: var(--cinza-claro);
+            font-style: italic;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--verde-medio);
+            border-radius: 50%;
+            color: var(--branco);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background: var(--verde-claro);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .footer-links a {
+            color: var(--cinza-claro);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--verde-claro);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-md);
+            text-align: center;
+            color: var(--cinza-medio);
+        }
+        
+        /* ========================================
+           ANIMATIONS
+        ======================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes growUp {
+            from {
+                transform: scaleY(0);
+            }
+            to {
+                transform: scaleY(1);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(13, 13, 13, 0.98);
+                width: 100%;
+                padding: var(--spacing-md);
+                transition: var(--transition);
+                backdrop-filter: blur(10px);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .hero-stats {
+                gap: var(--spacing-md);
+            }
+            
+            .biochar-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .biochar-benefits {
+                grid-template-columns: 1fr;
+            }
+            
+            .contato-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-ctas {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .hero-ctas .btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+            
+            .growth-chart {
+                height: 150px;
+            }
+            
+            .chart-bar {
+                width: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         HEADER & NAVIGATION
+    ======================================== -->
+    <header id="header">
+        <nav class="container">
+            <a href="#" class="logo">S-<span>Carbon</span>®</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#biochar">Biochar</a></li>
+                <li><a href="#solucoes">Soluções</a></li>
+                <li><a href="#certificacao">Certificação</a></li>
+                <li><a href="#mercado">Mercado</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========================================
+         HERO SECTION
+    ======================================== -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Transformando Resíduos Agrícolas em Futuro Sustentável</h1>
+            <p class="hero-subtitle">
+                A S-Carbon® conecta produtores, empresas e o mercado de carbono através do biochar — 
+                a solução mais eficaz de sequestro de carbono para a agricultura brasileira.
+            </p>
+            <div class="hero-ctas">
+                <a href="#solucoes" class="btn btn-primary">Conheça Nossas Soluções</a>
+                <a href="#contato" class="btn btn-secondary">Seja Parceiro</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="2.3">0</span>
+                    <span class="stat-label">Bilhões de ton de CO₂ emitidas no Brasil (2022)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="8.8">0</span>
+                    <span class="stat-label">Bilhões R$ de mercado potencial/ano no Brasil</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="55">0</span>
+                    <span class="stat-label">% de estabilidade de carbono com biochar</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         O PROBLEMA
+    ======================================== -->
+    <section class="problema section" id="sobre">
+        <div class="container">
+            <h2 class="section-title">O Desafio que Enfrentamos</h2>
+            <p class="problema-intro">
+                O Brasil emitiu <strong>2,3 bilhões de toneladas de gases de efeito estufa em 2022</strong>, 
+                com 48% originadas de mudanças no uso da terra e 27% do setor agropecuário. 
+                É urgente transformar esse cenário.
+            </p>
+            <div class="problema-cards">
+                <div class="problema-card fade-in">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Emissões Crescentes</h3>
+                    <p>Altas emissões de GEE na agricultura brasileira demandam soluções urgentes e eficazes.</p>
+                </div>
+                <div class="problema-card fade-in">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Degradação do Solo</h3>
+                    <p>Perda de matéria orgânica e carbono reduz a produtividade e a saúde dos solos agrícolas.</p>
+                </div>
+                <div class="problema-card fade-in">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Falta de Certificação</h3>
+                    <p>Produtores e empresas carecem de sistemas confiáveis de rastreabilidade de carbono.</p>
+                </div>
+                <div class="problema-card fade-in">
+                    <i class="fas fa-trash-alt"></i>
+                    <h3>Resíduos Não Aproveitados</h3>
+                    <p>Toneladas de biomassa agrícola desperdiçadas que poderiam se tornar ativos ambientais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         O QUE É BIOCHAR
+    ======================================== -->
+    <section class="biochar section" id="biochar">
+        <div class="container">
+            <h2 class="section-title">Biochar: A Revolução do Carbono no Solo</h2>
+            <div class="biochar-content">
+                <div class="biochar-visual fade-in">
+                    <div class="biochar-diagram">
+                        <i class="fas fa-fire"></i>
+                        <h3>Pirólise Controlada</h3>
+                        <div class="biochar-formula">Resíduos Agrícolas → Biochar</div>
+                        <p>Processo térmico que transforma biomassa em material estável de alta porosidade</p>
+                    </div>
+                    <div style="text-align: center; margin-top: 2rem; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                        <h4 style="color: var(--dourado); margin-bottom: 1rem;">Superioridade Comprovada</h4>
+                        <p style="font-size: 2rem; font-weight: 800; color: var(--verde-lime); margin: 0;">30-55%</p>
+                        <p style="margin: 0.5rem 0 0; font-size: 0.9rem;">estabilidade imediata</p>
+                        <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.8;">vs 10-20% do plantio direto (5-10 anos)</p>
+                    </div>
+                </div>
+                <div class="biochar-text fade-in">
+                    <h3>O que é Biochar (Biocarvão)?</h3>
+                    <p>
+                        O <strong>biochar</strong> é um material produzido pela pirólise de resíduos agrícolas, 
+                        caracterizado por alta estabilidade de carbono, porosidade excepcional e capacidade 
+                        superior de retenção de nutrientes e água.
+                    </p>
+                    <p>
+                        Diferente de métodos tradicionais, o biochar oferece <strong>sequestro de carbono imediato 
+                        e de longa duração</strong>, enquanto melhora significativamente a qualidade agronômica do solo.
+                    </p>
+                    
+                    <h4 style="margin-top: 2rem; color: var(--verde-escuro);">Benefícios Principais</h4>
+                    <div class="biochar-benefits">
+                        <div class="benefit-item">
+                            <i class="fas fa-leaf"></i>
+                            <span>Sequestro de Carbono</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-tint"></i>
+                            <span>Retenção de Água</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-atom"></i>
+                            <span>Retenção de Nutrientes</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Aumento da Produtividade</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-coins"></i>
+                            <span>Geração de Créditos</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-recycle"></i>
+                            <span>Economia Circular</span>
+                        </div>
+                    </div>
+                    
+                    <div class="culturas">
+                        <h4><i class="fas fa-star"></i> Culturas Aplicáveis</h4>
+                        <div class="culturas-list">
+                            <span class="cultura-tag">🌾 Cana-de-açúcar</span>
+                            <span class="cultura-tag">🍫 Cacau</span>
+                            <span class="cultura-tag">🫐 Açaí</span>
+                            <span class="cultura-tag">☁️ Algodão</span>
+                            <span class="cultura-tag">☕ Café</span>
+                            <span class="cultura-tag">🌴 Dendê</span>
+                            <span class="cultura-tag">🌾 Feno</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         MODELO DE NEGÓCIO
+    ======================================== -->
+    <section class="modelo section">
+        <div class="container">
+            <h2 class="section-title">Nosso Modelo de Negócio</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; color: var(--cinza-claro); font-size: 1.1rem;">
+                A S-Carbon® opera através de um modelo integrado de economia circular 
+                que transforma resíduos em valor ambiental e econômico.
+            </p>
+            <div class="modelo-pilares">
+                <div class="pilar fade-in">
+                    <div class="pilar-numero">1</div>
+                    <div class="pilar-content">
+                        <h3>🌿 Mapeamento de Biomassa</h3>
+                        <p>Identificamos e organizamos resíduos agrícolas nas principais cadeias produtivas do Norte e Nordeste do Brasil</p>
+                    </div>
+                </div>
+                <div class="pilar fade-in">
+                    <div class="pilar-numero">2</div>
+                    <div class="pilar-content">
+                        <h3>⚫ Produção de Biochar</h3>
+                        <p>Convertemos resíduos em biocarvão de alta estabilidade através de tecnologia de pirólise controlada</p>
+                    </div>
+                </div>
+                <div class="pilar fade-in">
+                    <div class="pilar-numero">3</div>
+                    <div class="pilar-content">
+                        <h3>🌍 Sequestro de Carbono</h3>
+                        <p>Fixamos carbono no solo de forma mensurável e duradoura, com rastreabilidade completa do processo</p>
+                    </div>
+                </div>
+                <div class="pilar fade-in">
+                    <div class="pilar-numero">4</div>
+                    <div class="pilar-content">
+                        <h3>📜 Certificação S-Carbon®</h3>
+                        <p>Certificamos produtores e empresas no uso de biochar, garantindo conformidade e credibilidade ESG</p>
+                    </div>
+                </div>
+                <div class="pilar fade-in">
+                    <div class="pilar-numero">5</div>
+                    <div class="pilar-content">
+                        <h3>💹 Créditos de Carbono</h3>
+                        <p>Geramos e intermediamos créditos de carbono rastreáveis para o mercado nacional e internacional</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         DIFERENCIAIS
+    ======================================== -->
+    <section class="diferenciais section">
+        <div class="container">
+            <h2 class="section-title">Nossos Diferenciais Competitivos</h2>
+            <div class="diferenciais-grid">
+                <div class="diferencial-card fade-in">
+                    <div class="diferencial-icon">🏆</div>
+                    <h3>Superioridade Técnica</h3>
+                    <p>Biochar com 30-55% de estabilidade de carbono vs 10-20% do plantio direto tradicional</p>
+                </div>
+                <div class="diferencial-card fade-in">
+                    <div class="diferencial-icon">🔗</div>
+                    <h3>Cadeia Completa</h3>
+                    <p>Do mapeamento de biomassa à geração de créditos de carbono — controle total do processo</p>
+                </div>
+                <div class="diferencial-card fade-in">
+                    <div class="diferencial-icon">📋</div>
+                    <h3>Primeira Certificação Brasileira</h3>
+                    <p>Pioneiros na certificação de uso de biochar na agricultura com rastreabilidade total</p>
+                </div>
+                <div class="diferencial-card fade-in">
+                    <div class="diferencial-icon">🌎</div>
+                    <h3>Foco Regional Estratégico</h3>
+                    <p>Rede consolidada nas principais regiões produtoras do Norte e Nordeste do Brasil</p>
+                </div>
+                <div class="diferencial-card fade-in">
+                    <div class="diferencial-icon">🤝</div>
+                    <h3>Parcerias Estratégicas</h3>
+                    <p>Colaboração com grandes empresas e produtores para implementação em larga escala</p>
+                </div>
+                <div class="diferencial-card fade-in">
+                    <div class="diferencial-icon">📊</div>
+                    <h3>Resultados Mensuráveis</h3>
+                    <p>Ciência de ponta e tecnologia para garantir impacto real e quantificável no sequestro de carbono</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         CERTIFICAÇÃO
+    ======================================== -->
+    <section class="certificacao section" id="certificacao">
+        <div class="container">
+            <div class="certificacao-content">
+                <h2>A Primeira Certificação Brasileira de Uso de Biochar na Agricultura</h2>
+                <p class="certificacao-subtitle">
+                    Garantimos a rastreabilidade do sequestro de carbono para produtores e empresas 
+                    com foco em conformidade ambiental e credibilidade no mercado global.
+                </p>
+                <div class="certificacao-badges">
+                    <span class="badge"><i class="fas fa-check-circle"></i> Rastreabilidade Total</span>
+                    <span class="badge"><i class="fas fa-leaf"></i> Credibilidade ESG</span>
+                    <span class="badge"><i class="fas fa-coins"></i> Acesso a Créditos</span>
+                    <span class="badge"><i class="fas fa-shield-alt"></i> Conformidade Ambiental</span>
+                </div>
+                <p style="margin-top: 2rem; font-size: 1.1rem;">
+                    Nossa certificação valida todo o processo de sequestro de carbono via biochar, 
+                    desde a origem da biomassa até a aplicação no solo, garantindo transparência 
+                    e confiança para todas as partes envolvidas.
+                </p>
+                <div style="margin-top: 3rem; text-align: center;">
+                    <a href="#contato" class="btn btn-gold">Solicite sua Certificação</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         MERCADO
+    ======================================== -->
+    <section class="mercado section" id="mercado">
+        <div class="container">
+            <h2 class="section-title">Oportunidade de Mercado</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; color: var(--cinza-medio); font-size: 1.1rem;">
+                O mercado de biochar está em expansão acelerada, impulsionado pela urgência climática 
+                e pela demanda crescente por soluções eficazes de sequestro de carbono.
+            </p>
+            <div class="mercado-stats">
+                <div class="mercado-stat fade-in">
+                    <span class="mercado-stat-number">R$ 9,5 Bi</span>
+                    <span class="mercado-stat-label">Mercado Global 2023</span>
+                </div>
+                <div class="mercado-stat fade-in">
+                    <span class="mercado-stat-number">R$ 22,4 Bi</span>
+                    <span class="mercado-stat-label">Projeção Global 2032</span>
+                </div>
+                <div class="mercado-stat fade-in">
+                    <span class="mercado-stat-number">11,7%</span>
+                    <span class="mercado-stat-label">CAGR Global (2024-2032)</span>
+                </div>
+                <div class="mercado-stat fade-in">
+                    <span class="mercado-stat-number">R$ 8,8 Bi</span>
+                    <span class="mercado-stat-label">Potencial Brasil/ano</span>
+                </div>
+                <div class="mercado-stat fade-in">
+                    <span class="mercado-stat-number">14,3%</span>
+                    <span class="mercado-stat-label">CAGR América Latina (2025-2030)</span>
+                </div>
+                <div class="mercado-stat fade-in">
+                    <span class="mercado-stat-number">62%</span>
+                    <span class="mercado-stat-label">Oferta premium já vendida para 2025</span>
+                </div>
+            </div>
+            <div class="mercado-visual fade-in">
+                <h3 style="color: var(--verde-escuro); margin-bottom: 1rem;">Crescimento do Mercado de Biochar</h3>
+                <div class="growth-chart">
+                    <div class="chart-bar"><span>2023</span></div>
+                    <div class="chart-bar"><span>2025</span></div>
+                    <div class="chart-bar"><span>2028</span></div>
+                    <div class="chart-bar"><span>2032</span></div>
+                </div>
+                <p style="margin-top: 3rem; color: var(--cinza-medio);">
+                    <strong>Fonte:</strong> Análises de mercado global e dados de pesquisa setorial
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SOLUÇÕES PARA QUEM
+    ======================================== -->
+    <section class="solucoes section" id="solucoes">
+        <div class="container">
+            <h2 class="section-title">Soluções para Cada Necessidade</h2>
+            <div class="solucoes-grid">
+                <div class="solucao-card fade-in">
+                    <div class="solucao-icon">🌾</div>
+                    <h3>Produtores Rurais</h3>
+                    <p>
+                        Melhore a saúde do seu solo, aumente a produtividade, certifique sua produção sustentável 
+                        e acesse novos mercados com práticas regenerativas comprovadas.
+                    </p>
+                    <a href="#contato" class="btn btn-primary">Saiba Mais</a>
+                </div>
+                <div class="solucao-card fade-in">
+                    <div class="solucao-icon">🏭</div>
+                    <h3>Empresas e Indústrias</h3>
+                    <p>
+                        Compense suas emissões com créditos de carbono rastreáveis, fortaleça sua estratégia ESG 
+                        e demonstre compromisso real com a sustentabilidade.
+                    </p>
+                    <a href="#contato" class="btn btn-primary">Solicite Proposta</a>
+                </div>
+                <div class="solucao-card fade-in">
+                    <div class="solucao-icon">🤝</div>
+                    <h3>Parceiros Estratégicos</h3>
+                    <p>
+                        Faça parte da maior rede de biochar do Brasil, colabore em projetos de impacto 
+                        e construa um futuro sustentável para a agricultura brasileira.
+                    </p>
+                    <a href="#contato" class="btn btn-primary">Seja Parceiro</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         MISSÃO, VISÃO E VALORES
+    ======================================== -->
+    <section class="mvv section">
+        <div class="container">
+            <h2 class="section-title">Missão, Visão e Valores</h2>
+            <div class="mvv-grid">
+                <div class="mvv-item fade-in">
+                    <h3><i class="fas fa-bullseye"></i> Missão</h3>
+                    <p>
+                        Reduzir as concentrações de CO₂ na atmosfera, fixando carbono no solo por meio do biochar, 
+                        promovendo agricultura sustentável e regenerativa no Brasil.
+                    </p>
+                </div>
+                <div class="mvv-item fade-in">
+                    <h3><i class="fas fa-eye"></i> Visão</h3>
+                    <p>
+                        Ser referência nacional em soluções de sequestro, certificação de carbono no solo 
+                        e intermediação do mercado de biochar, impactando milhões de toneladas de carbono 
+                        e transformando a agricultura brasileira.
+                    </p>
+                </div>
+                <div class="mvv-item fade-in">
+                    <h3><i class="fas fa-heart"></i> Valores</h3>
+                    <div class="valores-chips">
+                        <span class="valor-chip"><i class="fas fa-leaf"></i> Sustentabilidade</span>
+                        <span class="valor-chip"><i class="fas fa-lightbulb"></i> Inovação</span>
+                        <span class="valor-chip"><i class="fas fa-chart-line"></i> Impacto</span>
+                        <span class="valor-chip"><i class="fas fa-handshake"></i> Parceria</span>
+                    </div>
+                    <p style="margin-top: 1rem;">
+                        Comprometimento com práticas que beneficiam o meio ambiente, aplicação de ciência 
+                        de ponta, foco em resultados mensuráveis e colaboração em larga escala.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         CONTATO
+    ======================================== -->
+    <section class="contato section" id="contato">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contato-content">
+                <div class="contato-info fade-in">
+                    <h3>Faça parte da revolução do carbono no Brasil</h3>
+                    <p>
+                        Estamos prontos para ajudar produtores, empresas e parceiros a implementarem 
+                        soluções eficazes de sequestro de carbono através do biochar.
+                    </p>
+                    <div class="contato-details">
+                        <div class="contato-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Atuação Principal</strong><br>
+                                Norte e Nordeste do Brasil
+                            </div>
+                        </div>
+                        <div class="contato-detail">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>E-mail</strong><br>
+                                contato@scarbon.com.br
+                            </div>
+                        </div>
+                        <div class="contato-detail">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Telefone</strong><br>
+                                +55 (11) 99999-9999
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form class="contato-form fade-in" id="contactForm">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="empresa">Empresa/Organização</label>
+                        <input type="text" id="empresa" name="empresa">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem *</label>
+                        <textarea id="mensagem" name="mensagem" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">S-<span>Carbon</span>®</div>
+                    <p class="footer-tagline">"Solo. Sequestro. Sustentabilidade."</p>
+                    <p>Transformando a agricultura brasileira através do biochar e do sequestro de carbono.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#biochar">O que é Biochar</a></li>
+                        <li><a href="#solucoes">Soluções</a></li>
+                        <li><a href="#certificacao">Certificação</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Serviços</h3>
+                    <ul class="footer-links">
+                        <li><a href="#solucoes">Produção de Biochar</a></li>
+                        <li><a href="#certificacao">Certificação S-Carbon®</a></li>
+                        <li><a href="#mercado">Créditos de Carbono</a></li>
+                        <li><a href="#contato">Consultoria</a></li>
+                        <li><a href="#contato">Parcerias</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> contato@scarbon.com.br</li>
+                        <li><i class="fas fa-phone"></i> +55 (11) 99999-9999</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Norte e Nordeste - Brasil</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 S-Carbon®. Todos os direitos reservados. | Solo. Sequestro. Sustentabilidade.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+    <script>
+        // ===================================
+        // MOBILE MENU TOGGLE
+        // ===================================
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // ===================================
+        // HEADER SCROLL EFFECT
+        // ===================================
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // ===================================
+        // ANIMATED COUNTERS
+        // ===================================
+        function animateCounter(element, target, duration = 2000) {
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toFixed(1);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = current.toFixed(1);
+                }
+            }, 16);
+        }
+        
+        // Trigger counters when hero is visible
+        const heroStats = document.querySelectorAll('.stat-number');
+        let countersAnimated = false;
+        
+        const observerOptions = {
+            threshold: 0.5
+        };
+        
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersAnimated) {
+                    heroStats.forEach(stat => {
+                        const target = parseFloat(stat.getAttribute('data-target'));
+                        animateCounter(stat, target);
+                    });
+                    countersAnimated = true;
+                }
+            });
+        }, observerOptions);
+        
+        const heroSection = document.querySelector('.hero');
+        if (heroSection) {
+            heroObserver.observe(heroSection);
+        }
+        
+        // ===================================
+        // FADE IN ON SCROLL
+        // ===================================
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        fadeElements.forEach(el => fadeObserver.observe(el));
+        
+        // ===================================
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ===================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerOffset = 80;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ===================================
+        // FORM HANDLING
+        // ===================================
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                nome: document.getElementById('nome').value,
+                empresa: document.getElementById('empresa').value,
+                email: document.getElementById('email').value,
+                telefone: document.getElementById('telefone').value,
+                mensagem: document.getElementById('mensagem').value
+            };
+            
+            // Here you would normally send the data to a server
+            console.log('Form submitted:', formData);
+            
+            // Show success message
+            alert('Obrigado pelo contato! Responderemos em breve.');
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        // ===================================
+        // LAZY LOAD OPTIMIZATION
+        // ===================================
+        if ('loading' in HTMLImageElement.prototype) {
+            const images = document.querySelectorAll('img[loading="lazy"]');
+            images.forEach(img => {
+                img.src = img.dataset.src;
+            });
+        }
+    </script>
+</body>
+</html>
